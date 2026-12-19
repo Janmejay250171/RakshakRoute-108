@@ -1,0 +1,907 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "corridor": "NH-55 Cuttack-Dhenkanal-Angul-Talcher (Odisha)",
+    "policy_theta": 0.65,
+    "directive_note": "Odisha 108 NHM private-empanelment rules prohibit 108 inter-facility transfers after stabilization at empanelled private clinics.",
+    "coordinate_note": "GeoJSON points are anchored to NH-55 corridor-node coordinates with deterministic display offsets (<=0.004 deg) to prevent stacked pins; replace with per-hospital rooftop GPS before street-level dispatch integration."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.88793,
+          20.46859
+        ]
+      },
+      "properties": {
+        "facility_id": "H_SCB_CUTTACK",
+        "name": "SCB Medical College & Hospital",
+        "district": "Cuttack",
+        "corridor_node": "SCB_CUTTACK",
+        "ownership": "govt",
+        "facility_type": "tertiary_mch",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.95,
+        "p_2am_shock": 0.95,
+        "cad_role": "DEFINITIVE_TRAUMA_24X7",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "1",
+        "phone": "0671-2414359"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.88793,
+          20.47079
+        ]
+      },
+      "properties": {
+        "facility_id": "H_ASHWINI_CUTTACK",
+        "name": "Ashwini Hospital & Trauma Centre",
+        "district": "Cuttack",
+        "corridor_node": "SCB_CUTTACK",
+        "ownership": "pmjay_private",
+        "facility_type": "private_trauma",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "verified_oncall",
+        "is_night_audited": true,
+        "p_2am_tbi": 0.85,
+        "p_2am_shock": 0.85,
+        "cad_role": "DEFINITIVE_TRAUMA_24X7",
+        "ct_24x7_mode": "onsite",
+        "surgeon_night_mode": "oncall_eta",
+        "blood_storage_night": "unknown",
+        "phone": "0671-2363007"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.88793,
+          20.47299
+        ]
+      },
+      "properties": {
+        "facility_id": "H_SUN_CUTTACK",
+        "name": "Sun Hospital Pvt. Ltd.",
+        "district": "Cuttack",
+        "corridor_node": "SCB_CUTTACK",
+        "ownership": "pmjay_private",
+        "facility_type": "private_multispecialty",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.55,
+        "p_2am_shock": 0.22,
+        "cad_role": "PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "unknown",
+        "phone": "0671-2301577"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.88793,
+          20.47519
+        ]
+      },
+      "properties": {
+        "facility_id": "H_DHH_CUTTACK",
+        "name": "City Hospital / DHH Cuttack",
+        "district": "Cuttack",
+        "corridor_node": "SCB_CUTTACK",
+        "ownership": "govt",
+        "facility_type": "dhh",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.45,
+        "p_2am_shock": 0.45,
+        "cad_role": "GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "unknown",
+        "phone": "0671-2421265"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.62382,
+          20.52055
+        ]
+      },
+      "properties": {
+        "facility_id": "H_SDH_ATHAGARH",
+        "name": "Sub-Divisional Hospital Athagarh",
+        "district": "Cuttack",
+        "corridor_node": "ATHAGARH",
+        "ownership": "govt",
+        "facility_type": "sdh",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "admin_office_only",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "stabilization_only",
+        "is_night_audited": true,
+        "p_2am_tbi": 0.0,
+        "p_2am_shock": 0.0,
+        "cad_role": "GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED",
+        "ct_24x7_mode": "unavailable",
+        "surgeon_night_mode": "onsite",
+        "blood_storage_night": "1",
+        "phone": "06723-220222"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.93981,
+          20.52008
+        ]
+      },
+      "properties": {
+        "facility_id": "H_CHC_TANGI",
+        "name": "Community Health Centre Tangi",
+        "district": "Cuttack",
+        "corridor_node": "MANGULI",
+        "ownership": "govt",
+        "facility_type": "chc",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.05,
+        "p_2am_shock": 0.02,
+        "cad_role": "GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "0",
+        "phone": "9439995475"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.5954,
+          20.6584
+        ]
+      },
+      "properties": {
+        "facility_id": "H_DHH_DHENKANAL",
+        "name": "District Headquarters Hospital Dhenkanal",
+        "district": "Dhenkanal",
+        "corridor_node": "DHENKANAL",
+        "ownership": "govt",
+        "facility_type": "dhh",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.5,
+        "p_2am_shock": 0.5,
+        "cad_role": "GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "1",
+        "phone": "06762-226423"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.21176,
+          20.63811
+        ]
+      },
+      "properties": {
+        "facility_id": "H_SDH_HINDOL",
+        "name": "Sub-Divisional Hospital Hindol",
+        "district": "Dhenkanal",
+        "corridor_node": "HINDOL",
+        "ownership": "govt",
+        "facility_type": "sdh",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "admin_office_only",
+        "night_direct_number": "",
+        "audit_line_limitation": true,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.12,
+        "p_2am_shock": 0.048,
+        "cad_role": "GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "0",
+        "phone": "06762-251221"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.54053,
+          20.93512
+        ]
+      },
+      "properties": {
+        "facility_id": "H_SDH_KAMAKHYANAGAR",
+        "name": "Sub-Divisional Hospital Kamakhyanagar",
+        "district": "Dhenkanal",
+        "corridor_node": "KAMAKHYANAGAR",
+        "ownership": "govt",
+        "facility_type": "sdh",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "admin_office_only",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "stabilization_only",
+        "is_night_audited": true,
+        "p_2am_tbi": 0.0,
+        "p_2am_shock": 0.0,
+        "cad_role": "GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED",
+        "ct_24x7_mode": "unavailable",
+        "surgeon_night_mode": "onsite",
+        "blood_storage_night": "1",
+        "phone": "06762-270422"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.51799,
+          20.71346
+        ]
+      },
+      "properties": {
+        "facility_id": "H_CHC_ODAPADA",
+        "name": "Community Health Centre Odapada",
+        "district": "Dhenkanal",
+        "corridor_node": "ODAPADA",
+        "ownership": "govt",
+        "facility_type": "chc",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.05,
+        "p_2am_shock": 0.02,
+        "cad_role": "GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "0",
+        "phone": "9439981086"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.5976,
+          20.6562
+        ]
+      },
+      "properties": {
+        "facility_id": "H_KALINGA_EYE_DKL",
+        "name": "Kalinga Eye Hospital & Research Centre",
+        "district": "Dhenkanal",
+        "corridor_node": "DHENKANAL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_eye_specialty",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.0,
+        "p_2am_shock": 0.0,
+        "cad_role": "EXCLUDED_NON_TRAUMA_PAPER_ENTRY",
+        "ct_24x7_mode": "none",
+        "surgeon_night_mode": "none",
+        "blood_storage_night": "0",
+        "phone": "06762-223949"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.5976,
+          20.6584
+        ]
+      },
+      "properties": {
+        "facility_id": "H_DEBI_DURGA_DKL",
+        "name": "Debi Durga Hospital",
+        "district": "Dhenkanal",
+        "corridor_node": "DHENKANAL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_nursing_home",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.3,
+        "p_2am_shock": 0.12,
+        "cad_role": "PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "0",
+        "phone": "7008933494"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.5976,
+          20.6606
+        ]
+      },
+      "properties": {
+        "facility_id": "H_DISHA_DKL",
+        "name": "Disha Hospital",
+        "district": "Dhenkanal",
+        "corridor_node": "DHENKANAL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_nursing_home",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.3,
+        "p_2am_shock": 0.12,
+        "cad_role": "PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "0",
+        "phone": "06762-221076"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.5976,
+          20.6628
+        ]
+      },
+      "properties": {
+        "facility_id": "H_AROGYA_DKL",
+        "name": "Arogya Nursing Home",
+        "district": "Dhenkanal",
+        "corridor_node": "DHENKANAL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_nursing_home",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.2,
+        "p_2am_shock": 0.08,
+        "cad_role": "PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "0",
+        "phone": "9861196631"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.5976,
+          20.665
+        ]
+      },
+      "properties": {
+        "facility_id": "H_PANDA_DKL",
+        "name": "Panda Nursing Home",
+        "district": "Dhenkanal",
+        "corridor_node": "DHENKANAL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_nursing_home",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "stabilization_only",
+        "is_night_audited": true,
+        "p_2am_tbi": 0.0,
+        "p_2am_shock": 0.0,
+        "cad_role": "PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT",
+        "ct_24x7_mode": "unavailable",
+        "surgeon_night_mode": "oncall_eta",
+        "blood_storage_night": "0",
+        "phone": "06762-221258"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.5998,
+          20.6562
+        ]
+      },
+      "properties": {
+        "facility_id": "H_SHREE_JAGANNATH_DKL",
+        "name": "Shree Jagannath Hospital",
+        "district": "Dhenkanal",
+        "corridor_node": "DHENKANAL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_nursing_home",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.25,
+        "p_2am_shock": 0.1,
+        "cad_role": "PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "0",
+        "phone": "9861737627"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.2208,
+          20.8204
+        ]
+      },
+      "properties": {
+        "facility_id": "H_CHC_BANARPAL",
+        "name": "Community Health Centre Banarpal",
+        "district": "Angul",
+        "corridor_node": "BANARPAL",
+        "ownership": "govt",
+        "facility_type": "chc",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "admin_office_only",
+        "night_direct_number": "",
+        "audit_line_limitation": true,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.05,
+        "p_2am_shock": 0.02,
+        "cad_role": "GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "0",
+        "phone": "06764-229629"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.1049,
+          20.8409
+        ]
+      },
+      "properties": {
+        "facility_id": "H_DHH_ANGUL",
+        "name": "District Headquarters Hospital Angul",
+        "district": "Angul",
+        "corridor_node": "ANGUL",
+        "ownership": "govt",
+        "facility_type": "dhh",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.6,
+        "p_2am_shock": 0.6,
+        "cad_role": "GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "1",
+        "phone": "06764-232507"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.21447,
+          20.94802
+        ]
+      },
+      "properties": {
+        "facility_id": "H_PMPMCH_TALCHER",
+        "name": "Pabitra Mohan Pradhan Medical College & Hospital (PMPMCH)",
+        "district": "Angul",
+        "corridor_node": "TALCHER_MCH",
+        "ownership": "govt",
+        "facility_type": "medical_college",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "admin_office_only",
+        "night_direct_number": "",
+        "audit_line_limitation": true,
+        "night_audit_status": "pending_audit",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.72,
+        "p_2am_shock": 0.72,
+        "cad_role": "DEFINITIVE_TRAUMA_24X7",
+        "ct_24x7_mode": "unknown",
+        "surgeon_night_mode": "unknown",
+        "blood_storage_night": "1",
+        "phone": "9439981331"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.21447,
+          20.95022
+        ]
+      },
+      "properties": {
+        "facility_id": "H_SDH_TALCHER",
+        "name": "Sub-Divisional Hospital Talcher",
+        "district": "Angul",
+        "corridor_node": "TALCHER_MCH",
+        "ownership": "govt",
+        "facility_type": "sdh",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.22,
+        "p_2am_shock": 0.22,
+        "cad_role": "GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "1",
+        "phone": "9439123301"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          84.86364,
+          21.05874
+        ]
+      },
+      "properties": {
+        "facility_id": "H_CHC_CHHENDIPADA",
+        "name": "Community Health Centre Chhendipada",
+        "district": "Angul",
+        "corridor_node": "CHHENDIPADA",
+        "ownership": "govt",
+        "facility_type": "chc",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": false,
+        "phone_line_type": "admin_office_only",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "stabilization_only",
+        "is_night_audited": true,
+        "p_2am_tbi": 0.0,
+        "p_2am_shock": 0.0,
+        "cad_role": "GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED",
+        "ct_24x7_mode": "unavailable",
+        "surgeon_night_mode": "onsite",
+        "blood_storage_night": "0",
+        "phone": "06761-252301"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.2142,
+          20.8204
+        ]
+      },
+      "properties": {
+        "facility_id": "H_SURENDRA_ANGUL",
+        "name": "Surendra Hospital (Banarpal/Angul)",
+        "district": "Angul",
+        "corridor_node": "BANARPAL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_multispecialty",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.4,
+        "p_2am_shock": 0.16,
+        "cad_role": "PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "0",
+        "phone": "06764-236244"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.0983,
+          20.8409
+        ]
+      },
+      "properties": {
+        "facility_id": "H_SAMAL_CARE_ANGUL",
+        "name": "Samal Care Pvt. Ltd.",
+        "district": "Angul",
+        "corridor_node": "ANGUL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_multispecialty",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "verified_oncall",
+        "is_night_audited": true,
+        "p_2am_tbi": 0.85,
+        "p_2am_shock": 0.15,
+        "cad_role": "DEFINITIVE_TRAUMA_24X7",
+        "ct_24x7_mode": "oncall_eta",
+        "surgeon_night_mode": "onsite",
+        "blood_storage_night": "0",
+        "phone": "06764-229666"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.0983,
+          20.8431
+        ]
+      },
+      "properties": {
+        "facility_id": "H_KALYANI_ANGUL",
+        "name": "Kalyani Multi Speciality Hospital",
+        "district": "Angul",
+        "corridor_node": "ANGUL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_multispecialty",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.35,
+        "p_2am_shock": 0.14,
+        "cad_role": "PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "0",
+        "phone": "9437288803"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.0983,
+          20.8453
+        ]
+      },
+      "properties": {
+        "facility_id": "H_KRISH_ANGUL",
+        "name": "Krish Hospital",
+        "district": "Angul",
+        "corridor_node": "ANGUL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_nursing_home",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "unknown",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.25,
+        "p_2am_shock": 0.1,
+        "cad_role": "PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "0",
+        "phone": "lookup_local_directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.1005,
+          20.8365
+        ]
+      },
+      "properties": {
+        "facility_id": "H_KRISHNA_CLINIC_ANGUL",
+        "name": "Krishna Clinic & Nursing Home",
+        "district": "Angul",
+        "corridor_node": "ANGUL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_nursing_home",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "stabilization_only",
+        "is_night_audited": true,
+        "p_2am_tbi": 0.0,
+        "p_2am_shock": 0.0,
+        "cad_role": "PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT",
+        "ct_24x7_mode": "unavailable",
+        "surgeon_night_mode": "oncall_eta",
+        "blood_storage_night": "0",
+        "phone": "9861093467"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.1005,
+          20.8387
+        ]
+      },
+      "properties": {
+        "facility_id": "H_LIONS_EYE_ANGUL",
+        "name": "Lions Bhoomika Eye Hospital",
+        "district": "Angul",
+        "corridor_node": "ANGUL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_eye_specialty",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "unknown",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.0,
+        "p_2am_shock": 0.0,
+        "cad_role": "EXCLUDED_NON_TRAUMA_PAPER_ENTRY",
+        "ct_24x7_mode": "none",
+        "surgeon_night_mode": "none",
+        "blood_storage_night": "0",
+        "phone": "lookup_local_directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.1005,
+          20.8409
+        ]
+      },
+      "properties": {
+        "facility_id": "H_SAROJINI_ANGUL",
+        "name": "Sarojini Health Care",
+        "district": "Angul",
+        "corridor_node": "ANGUL",
+        "ownership": "pmjay_private",
+        "facility_type": "private_nursing_home",
+        "pmjay_gjay_empanelled": true,
+        "transfer_ban_locked_108": true,
+        "phone_line_type": "hospital_reception",
+        "night_direct_number": "",
+        "audit_line_limitation": false,
+        "night_audit_status": "no_answer",
+        "is_night_audited": false,
+        "p_2am_tbi": 0.25,
+        "p_2am_shock": 0.1,
+        "cad_role": "PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT",
+        "ct_24x7_mode": "no_answer",
+        "surgeon_night_mode": "no_answer",
+        "blood_storage_night": "0",
+        "phone": "9437228607"
+      }
+    }
+  ]
+}

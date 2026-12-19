@@ -1,0 +1,29 @@
+facility_id,name,district,corridor_node,ownership,pmjay_gjay_empanelled,transfer_ban_locked_108,phone_line_type,night_direct_number,audit_line_limitation,night_audit_status,p_2am_tbi,p_2am_shock,cad_role,ct_24x7_mode,surgeon_night_mode,blood_storage_night,phone
+H_SCB_CUTTACK,SCB Medical College & Hospital,Cuttack,SCB_CUTTACK,govt,1,0,hospital_reception,,0,no_answer,0.95,0.95,DEFINITIVE_TRAUMA_24X7,no_answer,no_answer,1,0671-2414359
+H_ASHWINI_CUTTACK,Ashwini Hospital & Trauma Centre,Cuttack,SCB_CUTTACK,pmjay_private,1,1,hospital_reception,,0,verified_oncall,0.85,0.85,DEFINITIVE_TRAUMA_24X7,onsite,oncall_eta,unknown,0671-2363007
+H_SUN_CUTTACK,Sun Hospital Pvt. Ltd.,Cuttack,SCB_CUTTACK,pmjay_private,1,1,hospital_reception,,0,no_answer,0.55,0.22,PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT,no_answer,no_answer,unknown,0671-2301577
+H_DHH_CUTTACK,City Hospital / DHH Cuttack,Cuttack,SCB_CUTTACK,govt,1,0,hospital_reception,,0,no_answer,0.45,0.45,GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED,no_answer,no_answer,unknown,0671-2421265
+H_SDH_ATHAGARH,Sub-Divisional Hospital Athagarh,Cuttack,ATHAGARH,govt,1,0,admin_office_only,,0,stabilization_only,0.0,0.0,GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED,unavailable,onsite,1,06723-220222
+H_CHC_TANGI,Community Health Centre Tangi,Cuttack,MANGULI,govt,1,0,hospital_reception,,0,no_answer,0.05,0.02,GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED,no_answer,no_answer,0,9439995475
+H_DHH_DHENKANAL,District Headquarters Hospital Dhenkanal,Dhenkanal,DHENKANAL,govt,1,0,hospital_reception,,0,no_answer,0.5,0.5,GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED,no_answer,no_answer,1,06762-226423
+H_SDH_HINDOL,Sub-Divisional Hospital Hindol,Dhenkanal,HINDOL,govt,1,0,admin_office_only,,1,no_answer,0.12,0.048,GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED,no_answer,no_answer,0,06762-251221
+H_SDH_KAMAKHYANAGAR,Sub-Divisional Hospital Kamakhyanagar,Dhenkanal,KAMAKHYANAGAR,govt,1,0,admin_office_only,,0,stabilization_only,0.0,0.0,GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED,unavailable,onsite,1,06762-270422
+H_CHC_ODAPADA,Community Health Centre Odapada,Dhenkanal,ODAPADA,govt,1,0,hospital_reception,,0,no_answer,0.05,0.02,GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED,no_answer,no_answer,0,9439981086
+H_KALINGA_EYE_DKL,Kalinga Eye Hospital & Research Centre,Dhenkanal,DHENKANAL,pmjay_private,1,1,hospital_reception,,0,no_answer,0.0,0.0,EXCLUDED_NON_TRAUMA_PAPER_ENTRY,none,none,0,06762-223949
+H_DEBI_DURGA_DKL,Debi Durga Hospital,Dhenkanal,DHENKANAL,pmjay_private,1,1,hospital_reception,,0,no_answer,0.3,0.12,PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT,no_answer,no_answer,0,7008933494
+H_DISHA_DKL,Disha Hospital,Dhenkanal,DHENKANAL,pmjay_private,1,1,hospital_reception,,0,no_answer,0.3,0.12,PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT,no_answer,no_answer,0,06762-221076
+H_AROGYA_DKL,Arogya Nursing Home,Dhenkanal,DHENKANAL,pmjay_private,1,1,hospital_reception,,0,no_answer,0.2,0.08,PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT,no_answer,no_answer,0,9861196631
+H_PANDA_DKL,Panda Nursing Home,Dhenkanal,DHENKANAL,pmjay_private,1,1,hospital_reception,,0,stabilization_only,0.0,0.0,PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT,unavailable,oncall_eta,0,06762-221258
+H_SHREE_JAGANNATH_DKL,Shree Jagannath Hospital,Dhenkanal,DHENKANAL,pmjay_private,1,1,hospital_reception,,0,no_answer,0.25,0.1,PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT,no_answer,no_answer,0,9861737627
+H_CHC_BANARPAL,Community Health Centre Banarpal,Angul,BANARPAL,govt,1,0,admin_office_only,,1,no_answer,0.05,0.02,GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED,no_answer,no_answer,0,06764-229629
+H_DHH_ANGUL,District Headquarters Hospital Angul,Angul,ANGUL,govt,1,0,hospital_reception,,0,no_answer,0.6,0.6,GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED,no_answer,no_answer,1,06764-232507
+H_PMPMCH_TALCHER,Pabitra Mohan Pradhan Medical College & Hospital (PMPMCH),Angul,TALCHER_MCH,govt,1,0,admin_office_only,,1,pending_audit,0.72,0.72,DEFINITIVE_TRAUMA_24X7,unknown,unknown,1,9439981331
+H_SDH_TALCHER,Sub-Divisional Hospital Talcher,Angul,TALCHER_MCH,govt,1,0,hospital_reception,,0,no_answer,0.22,0.22,GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED,no_answer,no_answer,1,9439123301
+H_CHC_CHHENDIPADA,Community Health Centre Chhendipada,Angul,CHHENDIPADA,govt,1,0,admin_office_only,,0,stabilization_only,0.0,0.0,GOVT_STABILIZATION_ONLY_TRANSFER_ALLOWED,unavailable,onsite,0,06761-252301
+H_SURENDRA_ANGUL,Surendra Hospital (Banarpal/Angul),Angul,BANARPAL,pmjay_private,1,1,hospital_reception,,0,no_answer,0.4,0.16,PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT,no_answer,no_answer,0,06764-236244
+H_SAMAL_CARE_ANGUL,Samal Care Pvt. Ltd.,Angul,ANGUL,pmjay_private,1,1,hospital_reception,,0,verified_oncall,0.85,0.15,DEFINITIVE_TRAUMA_24X7,oncall_eta,onsite,0,06764-229666
+H_KALYANI_ANGUL,Kalyani Multi Speciality Hospital,Angul,ANGUL,pmjay_private,1,1,hospital_reception,,0,no_answer,0.35,0.14,PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT,no_answer,no_answer,0,9437288803
+H_KRISH_ANGUL,Krish Hospital,Angul,ANGUL,pmjay_private,1,1,unknown,,0,no_answer,0.25,0.1,PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT,no_answer,no_answer,0,lookup_local_directory
+H_KRISHNA_CLINIC_ANGUL,Krishna Clinic & Nursing Home,Angul,ANGUL,pmjay_private,1,1,hospital_reception,,0,stabilization_only,0.0,0.0,PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT,unavailable,oncall_eta,0,9861093467
+H_LIONS_EYE_ANGUL,Lions Bhoomika Eye Hospital,Angul,ANGUL,pmjay_private,1,1,unknown,,0,no_answer,0.0,0.0,EXCLUDED_NON_TRAUMA_PAPER_ENTRY,none,none,0,lookup_local_directory
+H_SAROJINI_ANGUL,Sarojini Health Care,Angul,ANGUL,pmjay_private,1,1,hospital_reception,,0,no_answer,0.25,0.1,PRIVATE_TRANSFER_BAN_RISK_DO_NOT_DEFAULT,no_answer,no_answer,0,9437228607

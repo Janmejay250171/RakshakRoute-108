@@ -1,0 +1,319 @@
+{
+  "corridor": "NH-55 Cuttack-Dhenkanal-Angul-Talcher (Odisha)",
+  "nodes": [
+    {
+      "id": "SCB_CUTTACK",
+      "name": "SCB Medical College & Hospital, Cuttack",
+      "kind": "hospital_hub",
+      "lat": 20.47299,
+      "lon": 85.89123,
+      "coord_source": "osm_nominatim"
+    },
+    {
+      "id": "MANGULI",
+      "name": "Manguli Chowk (NH-16 / NH-55 Junction)",
+      "kind": "blackspot",
+      "lat": 20.52448,
+      "lon": 85.94091,
+      "coord_source": "osm_nominatim"
+    },
+    {
+      "id": "KAPURSINGH",
+      "name": "Kapursingh Chowk (NH-55 Black Spot)",
+      "kind": "blackspot",
+      "lat": 20.5418,
+      "lon": 85.829,
+      "coord_source": "fallback_verified_coords"
+    },
+    {
+      "id": "RADHAKISHOREPUR",
+      "name": "Radhakishorepur Chowk (NH-55 Black Spot)",
+      "kind": "blackspot",
+      "lat": 20.56362,
+      "lon": 85.76152,
+      "coord_source": "osm_nominatim"
+    },
+    {
+      "id": "KHUNTUNI",
+      "name": "Khuntuni Junction (NH-55 / Athagarh Feeder)",
+      "kind": "junction",
+      "lat": 20.54723,
+      "lon": 85.73703,
+      "coord_source": "osm_nominatim"
+    },
+    {
+      "id": "ATHAGARH",
+      "name": "Athagarh SDH Town (Feeder)",
+      "kind": "feeder_town",
+      "lat": 20.51615,
+      "lon": 85.62712,
+      "coord_source": "osm_nominatim"
+    },
+    {
+      "id": "ODAPADA",
+      "name": "Odapada Block / NH-55",
+      "kind": "blackspot",
+      "lat": 20.70906,
+      "lon": 85.51909,
+      "coord_source": "osm_route_snapped"
+    },
+    {
+      "id": "DHENKANAL",
+      "name": "Dhenkanal Town / DHH Dhenkanal",
+      "kind": "hospital_hub",
+      "lat": 20.6606,
+      "lon": 85.5965,
+      "coord_source": "osm_route_snapped"
+    },
+    {
+      "id": "KAMAKHYANAGAR",
+      "name": "Kamakhyanagar SDH (SH Feeder)",
+      "kind": "feeder_town",
+      "lat": 20.93292,
+      "lon": 85.54163,
+      "coord_source": "osm_route_snapped"
+    },
+    {
+      "id": "HALDIABAHAL",
+      "name": "Haldiabahal (NH-55 Waterlogging Zone)",
+      "kind": "blackspot",
+      "lat": 20.75383,
+      "lon": 85.44759,
+      "coord_source": "osm_route_snapped"
+    },
+    {
+      "id": "KHARAKPRASAD",
+      "name": "Kharakprasad (NH-55 Waterlogging / Construction)",
+      "kind": "blackspot",
+      "lat": 20.77223,
+      "lon": 85.40039,
+      "coord_source": "osm_route_snapped"
+    },
+    {
+      "id": "MERAMANDALI",
+      "name": "Meramandali Industrial Crossing (NH-55)",
+      "kind": "blackspot",
+      "lat": 20.78688,
+      "lon": 85.32264,
+      "coord_source": "osm_route_snapped"
+    },
+    {
+      "id": "HINDOL",
+      "name": "Hindol Road / Hindol SDH (Feeder)",
+      "kind": "feeder_town",
+      "lat": 20.63811,
+      "lon": 85.21286,
+      "coord_source": "osm_route_snapped"
+    },
+    {
+      "id": "BANARPAL",
+      "name": "Banarpal Chowk (NH-55 Industrial Black Spot)",
+      "kind": "blackspot",
+      "lat": 20.8226,
+      "lon": 85.2175,
+      "coord_source": "osm_route_snapped"
+    },
+    {
+      "id": "NALCO",
+      "name": "Nalco Nagar (NH-55 Black Spot)",
+      "kind": "blackspot",
+      "lat": 20.85283,
+      "lon": 85.15581,
+      "coord_source": "osm_route_snapped"
+    },
+    {
+      "id": "ANGUL",
+      "name": "Angul Town / DHH Angul",
+      "kind": "hospital_hub",
+      "lat": 20.8409,
+      "lon": 85.1016,
+      "coord_source": "osm_route_snapped"
+    },
+    {
+      "id": "TALCHER_MCH",
+      "name": "Talcher (Pabitra Mohan Pradhan MCH & SDH)",
+      "kind": "hospital_hub",
+      "lat": 20.94582,
+      "lon": 85.21117,
+      "coord_source": "osm_route_snapped"
+    },
+    {
+      "id": "CHHENDIPADA",
+      "name": "Chhendipada CHC (SH-63 Feeder)",
+      "kind": "feeder_town",
+      "lat": 21.06314,
+      "lon": 84.86694,
+      "coord_source": "osm_nominatim"
+    }
+  ],
+  "edges": [
+    {
+      "u": "SCB_CUTTACK",
+      "v": "MANGULI",
+      "distance_km": 14.77,
+      "segment_type": "finished_4lane",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "MANGULI",
+      "v": "KAPURSINGH",
+      "distance_km": 17.87,
+      "segment_type": "construction_zone",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "KAPURSINGH",
+      "v": "RADHAKISHOREPUR",
+      "distance_km": 15.83,
+      "segment_type": "construction_zone",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "RADHAKISHOREPUR",
+      "v": "KHUNTUNI",
+      "distance_km": 4.93,
+      "segment_type": "construction_zone",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "KHUNTUNI",
+      "v": "ATHAGARH",
+      "distance_km": 16.12,
+      "segment_type": "feeder_rural",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "KHUNTUNI",
+      "v": "DHENKANAL",
+      "distance_km": 21.95,
+      "segment_type": "construction_zone",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "DHENKANAL",
+      "v": "ODAPADA",
+      "distance_km": 10.79,
+      "segment_type": "finished_4lane",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "DHENKANAL",
+      "v": "KAMAKHYANAGAR",
+      "distance_km": 41.91,
+      "segment_type": "feeder_rural",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "ODAPADA",
+      "v": "HALDIABAHAL",
+      "distance_km": 9.35,
+      "segment_type": "construction_zone",
+      "monsoon_flood_risk": true,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "HALDIABAHAL",
+      "v": "KHARAKPRASAD",
+      "distance_km": 5.47,
+      "segment_type": "construction_zone",
+      "monsoon_flood_risk": true,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "KHARAKPRASAD",
+      "v": "MERAMANDALI",
+      "distance_km": 8.47,
+      "segment_type": "construction_zone",
+      "monsoon_flood_risk": true,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "MERAMANDALI",
+      "v": "HINDOL",
+      "distance_km": 54.49,
+      "segment_type": "feeder_rural",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "MERAMANDALI",
+      "v": "BANARPAL",
+      "distance_km": 19.97,
+      "segment_type": "construction_zone",
+      "monsoon_flood_risk": true,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "BANARPAL",
+      "v": "NALCO",
+      "distance_km": 12.26,
+      "segment_type": "finished_4lane",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "NALCO",
+      "v": "ANGUL",
+      "distance_km": 8.1,
+      "segment_type": "finished_4lane",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "BANARPAL",
+      "v": "TALCHER_MCH",
+      "distance_km": 17.52,
+      "segment_type": "feeder_rural",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "NALCO",
+      "v": "TALCHER_MCH",
+      "distance_km": 13.31,
+      "segment_type": "feeder_rural",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "ANGUL",
+      "v": "CHHENDIPADA",
+      "distance_km": 41.51,
+      "segment_type": "feeder_rural",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "DHENKANAL",
+      "v": "HINDOL",
+      "distance_km": 53.77,
+      "segment_type": "feeder_rural",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "HINDOL",
+      "v": "BANARPAL",
+      "distance_km": 40.63,
+      "segment_type": "feeder_rural",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    },
+    {
+      "u": "KAMAKHYANAGAR",
+      "v": "TALCHER_MCH",
+      "distance_km": 41.25,
+      "segment_type": "feeder_rural",
+      "monsoon_flood_risk": false,
+      "distance_source": "osrm_driving"
+    }
+  ]
+}

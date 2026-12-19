@@ -1,0 +1,10 @@
+blackspot_id,name,node_id,district,highway_km_approx,severity_context,primary_hazard,source_note
+BS_MANGULI,Manguli Chowk (NH-16 / NH-55 Junction),MANGULI,Cuttack,0,High-fatality NH junction (heavy trailer-2W conflict),Heavy freight turning + cross-traffic,Notified Cuttack NH black spot (TNIE/MoRTH)
+BS_KAPURSINGH,Kapursingh Chowk,KAPURSINGH,Cuttack,18,High-severity rural NH-55 intersection,Construction diversion + night speeding,Notified NH-55 black spot (TNIE/MoRTH)
+BS_RADHAKISHOREPUR,Radhakishorepur Chowk,RADHAKISHOREPUR,Cuttack,33,High-severity rural NH-55 intersection,Unlit carriageway + pedestrian crossing,Notified NH-55 black spot (TNIE/MoRTH)
+BS_ODAPADA,Odapada NH-55 Stretch,ODAPADA,Dhenkanal,72,Rural industrial & block crossing black spot,Incomplete service road + local 2W mix,Dhenkanal NH-55 safety audit stretch
+BS_HALDIABAHAL,Haldiabahal NH-55 Zone,HALDIABAHAL,Dhenkanal,85,Monsoon waterlogging + abrupt lane drop,Flooding + unmarked diversion + night glare,NH-55 monsoon inundation & audit hotspot
+BS_KHARAKPRASAD,Kharakprasad NH-55 Zone,KHARAKPRASAD,Dhenkanal,94,Waterlogged construction bottleneck,Sub-surface erosion + heavy truck queue,NH-55 monsoon inundation & audit hotspot
+BS_MERAMANDALI,Meramandali Industrial Crossing,MERAMANDALI,Dhenkanal,108,Heavy plant/trailer crossing + waterlogging,Coal/steel trailers + poor illumination,NH-55 industrial corridor hazard zone
+BS_BANARPAL,Banarpal Chowk,BANARPAL,Angul,124,Industrial NH-55 / NH-149 convergence,Dense coal-truck & 2W conflict (Angul 25 spots),Angul district high-fatality NH-55 junction
+BS_NALCO,Nalco Nagar NH-55 Stretch,NALCO,Angul,133,Industrial belt + night speeding stretch,Parked/slow trailers + local crossing,Angul district NH-55 hazard stretch

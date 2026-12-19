@@ -1,0 +1,16 @@
+# Python / virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# OS / Editor / temp
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
