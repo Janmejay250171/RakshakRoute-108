@@ -34,11 +34,10 @@ Logged from `NH55_Hospital_Call_Tracker.xlsx` into `data/hospitals_nh55_audit.cs
   * **Major Field Insight:** Nearly **3 out of 4 NH-55 hospitals** (including apex/district hubs like `SCB Cuttack`, `DHH Angul`, `DHH Dhenkanal`, `DHH Cuttack`, `SDH Talcher`) could **not** be reached on publicly listed phone numbers — proving that **outdated / unreachable emergency contact directories are themselves a live pre-hospital failure mode** blocking `108` pre-alert & readiness checks!
   * **2 AM CT & Blood Reality Among the 7 Answered:** Only **`2/7`** reported overnight CT (`Ashwini` onsite, `Samal Care` on-call), **`5/7`** explicitly reported **NO CT**, and **`0/4`** answered PM-JAY private hospitals confirmed overnight in-house blood storage.
 
-### 2. Clinical Protocol Review (`PhD Scholar, AIIMS Rishikesh`, anonymous by request)
+### 2. Clinical Protocol Reviews (`n = 2`, Logged `2026-12-19`)
 See [`docs/CLINICAL_VALIDATION_LOG.md`](CLINICAL_VALIDATION_LOG.md) for full details:
-* Tightened `BLS Hemorrhagic Shock` max drive ceiling: **`15 min` → `10 min`**.
-* Raised `Airway Unstable` direct-trauma-hub override: **`12 min` → `15 min`**.
-* Confirmed CT + Surgeon + Blood checklist has nothing missing; noted TBI ceiling depends on patient vitals.
+* **Review #1 (13:02 IST) — `PhD Scholar, AIIMS Rishikesh`** *(anonymous by request)*: Tightened `BLS Hemorrhagic Shock` **`15m → 10m`**, raised `Airway Override` **`12m → 15m`**, confirmed `CT + Surgeon + Blood` triad; noted TBI depends on vitals.
+* **Review #2 (14:34 IST) — `Dr. Mayur Kamani, Orthopaedic Onco Surgeon`** *(credited with consent)*: Endorsed Govt-first airway rule (`<= 12m`), confirmed TBI **depends on vitals (`2/2` consensus)**, noted shock **injury must be addressed first**, flagged **overnight anesthetist + ICU ventilator + ortho/neuro cover** for Phase-2 expansion, and emphasized **"Need equipped ambulance"**.
 
 ### 3. Code & Repo Polish Completed (`2026-12-19`)
 * Replaced raw `SNAKE_CASE` tags on `/rule-card` with plain EMT-readable labels (`Bypass -> 24x7 Hub`, `Govt Stabilize (108 Shift OK)`, etc.).
@@ -51,5 +50,5 @@ See [`docs/CLINICAL_VALIDATION_LOG.md`](CLINICAL_VALIDATION_LOG.md) for full det
 ## Remaining Non-Submission Progression Items
 * **Late-Night Follow-Up (`11 PM–2 AM`):** Re-call the `20` unreachable/outdated numbers and `PMPMCH` (`admin_office_only`) using verified in-person / alternate Casualty numbers; look up missing phones for `Krish Hospital` & `Lions Bhoomika Eye Hospital` (Angul).
 * **Fill Remaining Blank Fields:** Confirm exact `oncall_eta_min` for `Samal Care` & `Ashwini`, confirm `Ashwini` overnight blood storage, and record `Ventilator ICU` status across answered sites.
-* **2nd Clinical Check (Optional):** Add 1 review from a local NH-55 ER physician / `108` EMT.
+* **2nd Clinical Review:** ✅ **Completed `2026-12-19`** (Dr. Mayur Kamani, Orthopaedic Onco Surgeon). Optional next check: 1 Odisha `108` EMT / ERCP physician directly on NH-55.
 * **Git Init / License / GPS Pins / Speed Calibration:** Initialize git (`.gitignore` is now ready), add `LICENSE`, replace jittered node-anchored GeoJSON markers with exact per-hospital GPS pins, and calibrate construction speeds/wait constants.

@@ -72,7 +72,7 @@ Outputs generated directly from the workbench (zero external CDN/fonts/tiles req
 |---|---|
 | **First-Pass Phone Audit (`28/28` attempted)** | `7` answered (`25.0%`) • `1` partial (`PMPMCH`) • **`20` unreachable / invalid # (`71.4%`)** |
 | **Overnight CT & Blood (Among `7` Answered)** | `2/7` CT (`Ashwini` onsite, `Samal Care` on-call) • `5/7` NO CT • **`0/4` PM-JAY private blood confirmed** |
-| **Clinical Review (`PhD Scholar, AIIMS Rishikesh`, anon.)** | `BLS Shock: 15m → 10m` • `Airway Override: 12m → 15m` • `CT+Surgeon+Blood` triad validated |
+| **Clinical Reviews (`2026-12-19`, `n = 2`)** | **PhD Scholar, AIIMS Rishikesh** *(anon.)* + **Dr. Mayur Kamani** *(Orthopaedic Onco Surgeon)*: `BLS Shock: 15m → 10m` • `Airway band: 12–15m` • `2/2`: TBI depends on vitals • Phase-2: anesthetist, ICU ventilator, ortho/neuro & equipped ALS ambulances |
 | **Tier-3 Affected Mean Saved (`N = 34` each)** | Dry **`+14.59m`** • Rain **`+8.54m`** • Flood Cutoff **`+10.41m`** (`+114.8m` Nalco Shock rain win) |
 | **Fleet Depletion (`>120m` turnaround)** | **`+0.0%` extra depletion** (`53.7% → 53.7%` across all `δ-BLS` levels) |
 | **Automated Checks** | `pytest`: **`9/9` passing** • `--validate-audit`: **`0` errors** (`2` blank-ETA warnings) |

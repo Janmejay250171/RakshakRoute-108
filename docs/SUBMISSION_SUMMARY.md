@@ -31,11 +31,15 @@ Rather than relying solely on synthetic assumptions, we attempted phone audits o
 
 ---
 
-## 3. Clinical Validation (`2026-12-19`, Anonymous)
-Reviewed by a **PhD Scholar, AIIMS Rishikesh** *(name withheld by request)*. Implemented changes in `src/config.py`:
-* **`BLS` Hemorrhagic Shock drive ceiling:** tightened **`15 min` → `10 min`** (BLS lacks IV/TXA/blood resuscitation).
-* **Airway-unstable direct-hub override:** raised **`12 min` → `15 min`** (within recommended 15–20 min band).
-* **2 AM readiness triad (`CT + Surgeon + Blood`):** validated as sufficient; TBI ceiling flagged as vitals-dependent (ERCP override kept).
+## 3. Clinical Validation (`2026-12-19`, `n = 2` Reviews)
+* **Reviewer 1:** **PhD Scholar, AIIMS Rishikesh** *(anonymous by request)*
+* **Reviewer 2:** **Dr. Mayur Kamani, Orthopaedic Onco Surgeon** *(credited with consent)*
+
+Implemented & logged in `docs/CLINICAL_VALIDATION_LOG.md`:
+* **`BLS` Hemorrhagic Shock drive ceiling:** tightened **`15 min` → `10 min`** (Review 1) and framed as **injury-first stabilization** (*"Can’t measure in minutes. But injury needs to be address first"*, Review 2).
+* **Airway-unstable Govt-first rule:** endorsed **`2/2`** (`12 min` endorsed by Dr. Kamani, `15–20 min` suggested by Reviewer 1 → **`12–15 min` band**; `15.0 min` currently configured in `src/config.py`).
+* **Severe TBI ceiling:** **`2/2` consensus** that it **depends on patient vitals** (validating the EMT + `108` ERCP human-in-the-loop gate).
+* **2 AM readiness & fleet expansion (Dr. Kamani):** Retain `CT + Surgeon + Blood` as minimum triad; track **ICU ventilator** (already in CSV); add **overnight anesthetist + ortho/neuro cover** in Phase 2; prioritize **equipped ambulances** (aligns with Step 1 ALS triage).
 
 ---
 

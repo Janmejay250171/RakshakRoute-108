@@ -268,7 +268,7 @@ def render_laminated_rule_card_html(
     </tbody>
   </table>
   <div class="warn">
-    <b>Field Audit &amp; Clinical Review Notice (2026-12-19):</b> {audited_cnt}/{len(hospitals)} facilities answered full readiness check; {no_ans_cnt}/{len(hospitals)} did not answer / unreachable / invalid public number (bounded [0, 1] sensitivity; baseline uses Layer-1 priors). Ceilings updated per anonymous clinical review (PhD Scholar, AIIMS Rishikesh): BLS Shock 10m, Airway Hub Override 15m. Monsoon waterlogging (Haldiabahal / Kharakprasad / Meramandali) forces feeder detours&mdash;verify live route conditions with ERCP.
+    <b>Field Audit &amp; Clinical Reviews (2026-12-19, n=2):</b> {audited_cnt}/{len(hospitals)} facilities answered full check; {no_ans_cnt}/{len(hospitals)} unreachable / invalid public # (Layer-1 priors in baseline; [0, 1] sensitivity bounds). Reviewed by <b>PhD Scholar, AIIMS Rishikesh</b> <i>(anon.)</i> &amp; <b>Dr. Mayur Kamani, Orthopaedic Onco Surgeon</b>: BLS Shock 10m (injury-first), Airway Govt-first 12&ndash;15m band (15m cfg), TBI vitals-dependent (ERCP override), prioritize equipped ALS ambulances. Phase-2 check expansion: anesthetist, ICU ventilator, ortho/neuro cover. Monsoon waterlogging (Haldiabahal / Kharakprasad / Meramandali) forces feeder detours&mdash;verify live route with ERCP.
   </div>
 </body>
 </html>"""

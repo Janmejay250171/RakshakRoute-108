@@ -1284,7 +1284,7 @@ def build_showcase_html(screenshots: dict[str, str]) -> str:
         </tbody>
       </table>
       <div class="small-tight" style="margin-top:3px;color:#475569;">
-        <b>Clinical Review Logged (2026-12-19):</b> Anonymous <b>PhD Scholar, AIIMS Rishikesh</b> reviewed rules &rarr; tightened <b>BLS Shock 15m&rarr;10m</b>, raised <b>Airway Override 12m&rarr;15m</b>, validated CT+Surgeon+Blood check (<code>docs/CLINICAL_VALIDATION_LOG.md</code>).
+        <b>Clinical Reviews Logged (2026-12-19, n=2):</b> <b>PhD Scholar, AIIMS Rishikesh</b> <i>(anon.)</i> + <b>Dr. Mayur Kamani, Orthopaedic Onco Surgeon</b> &rarr; <b>BLS Shock 10m</b> (injury-first), <b>Airway 12&ndash;15m band</b>, <b>2/2 TBI vitals-dependent</b>, Phase-2: anesthetist/ICU/ortho-neuro &amp; equipped ALS (<code>docs/CLINICAL_VALIDATION_LOG.md</code>).
       </div>
     </div>
   </div>
@@ -1356,8 +1356,8 @@ def build_showcase_html(screenshots: dict[str, str]) -> str:
           <tr style="background:#f0fdf4;">
             <td class="chk" style="color:#16a34a;">&#9745;</td>
             <td><span class="p-badge" style="background:#dcfce7;color:#166534;border:1px solid #86efac;">DONE &bull; 12/19</span></td>
-            <td><b>Clinical Review #1 + 2 Code Tweaks</b></td>
-            <td>Logged anonymous review (<b>PhD Scholar, AIIMS Rishikesh</b>) in <code>docs/CLINICAL_VALIDATION_LOG.md</code>; applied <b>BLS Shock 10m</b> &amp; <b>Airway Override 15m</b>.</td>
+            <td><b>Clinical Reviews (n=2) + Code Tweaks</b></td>
+            <td>Logged <b>PhD Scholar, AIIMS Rishikesh</b> <i>(anon.)</i> + <b>Dr. Mayur Kamani, Orthopaedic Onco Surgeon</b>; applied <b>BLS Shock 10m</b>, <b>12&ndash;15m airway band</b> &amp; Phase-2 checks.</td>
             <td><b style="color:#166534;">Completed 2026-12-19</b></td>
           </tr>
           <tr style="background:#f0fdf4;">
@@ -1374,12 +1374,12 @@ def build_showcase_html(screenshots: dict[str, str]) -> str:
             <td>Track down verified direct 24&times;7 Casualty numbers for the <b>20 unanswered/outdated #</b> (esp. SCB, DHH Angul/Dhenkanal, SDH Talcher) + <b>2 missing phones</b> (<i>Krish</i>, <i>Lions Bhoomika Eye</i>); confirm <b>on-call ETA</b> for <i>Samal Care</i> &amp; <i>Ashwini</i>, <i>Ashwini</i> blood status, and <code>Ventilator ICU</code>.</td>
             <td><b style="color:#b91c1c;">20 no-answer + 1 partial</b></td>
           </tr>
-          <tr>
-            <td class="chk">&#9744;</td>
-            <td><span class="p-badge p1">P1 &bull; MED</span></td>
-            <td><b>2nd Clinical Review (Local NH-55 ER / 108 EMT)</b></td>
-            <td>Optionally collect 1 more review from a practicing Odisha Casualty MO or 108 EMT on the NH-55 corridor via <code>create_google_form.gs</code>.</td>
-            <td><span style="color:#92400e;"><b>1 review done; #2 opt.</b></span></td>
+          <tr style="background:#f0fdf4;">
+            <td class="chk" style="color:#16a34a;">&#9745;</td>
+            <td><span class="p-badge" style="background:#dcfce7;color:#166534;border:1px solid #86efac;">DONE &bull; 12/19</span></td>
+            <td><b>2nd Clinical Review (Practicing Surgeon)</b></td>
+            <td><b>Dr. Mayur Kamani</b> endorsed Govt-first rule (&le;12m), flagged <b>anesthetist, ICU ventilator, ortho/neuro cover</b> &amp; <b>equipped ambulance</b>.</td>
+            <td><b style="color:#166534;">Completed 2026-12-19</b></td>
           </tr>
           <tr>
             <td class="chk">&#9744;</td>
@@ -1423,8 +1423,8 @@ def build_showcase_html(screenshots: dict[str, str]) -> str:
         <b>20/28 (71.4%)</b> of publicly listed NH-55 hospital numbers failed to connect or went unanswered &mdash; proof that stale emergency directories break 108 coordination.
       </div>
       <div class="alert-green">
-        <b>Milestone Completed (2026-12-19):</b><br>
-        First-pass audit logged (28/28), <b>AIIMS Rishikesh</b> anonymous clinical review applied, plain-English rule card live, <code>.gitignore</code> set, <b>9/9 pytest passing</b>.
+        <b>Milestones Completed (2026-12-19):</b><br>
+        28/28 audit logged, <b>2 clinical reviews</b> (AIIMS Rishikesh <i>[anon.]</i> + <b>Dr. Mayur Kamani</b>), plain-English rule card, GitHub live, <b>9/9 pytest</b>.
       </div>
     </div>
   </div>
