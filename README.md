@@ -152,9 +152,10 @@ Detailed logs: [`docs/CLINICAL_VALIDATION_LOG.md`](docs/CLINICAL_VALIDATION_LOG.
 ## 7. Demo, Pitch & Submission Links
 
 * **Demo Video (1:56, 1080p, working product, English CC track attached):** https://drive.google.com/file/d/1HeK8X3HBZ-Hwj0X0Pcd4A4vSHrltiocW/view?usp=sharing
-* **PoC Repository ZIP (Google Drive):** https://drive.google.com/file/d/1ndXOfv9Pb3JFduwv2qgRpqJqCHKVvcy2/view?usp=drive_link
+* **PoC Repository ZIP Folder (Google Drive):** https://drive.google.com/drive/folders/1RMidSRKh3KIpkRlJzcOJqsrfHOaCfVe4?usp=drive_link
+* **PoC Repository ZIP (Direct File):** https://drive.google.com/file/d/1ndXOfv9Pb3JFduwv2qgRpqJqCHKVvcy2/view?usp=drive_link
 * **GitHub Repository:** https://github.com/Janmejay250171/RakshakRoute-108
-* **Submission Google Drive Folder (PoC ZIP + Video + `.srt`):** https://drive.google.com/drive/folders/1aVj-U04PzxJQl4LvvsdZIFE5Y93rXsaK
+* **Submission Video/Assets Folder (Google Drive):** https://drive.google.com/drive/folders/1aVj-U04PzxJQl4LvvsdZIFE5Y93rXsaK
 * **Pitch Deck (10 slides, < 1 MB PDF):** [`exports/RakshakRoute-108_Pitch_Deck.pdf`](exports/RakshakRoute-108_Pitch_Deck.pdf)
 * **Idea Description (Card 01 PDF):** [`exports/RakshakRoute-108_Idea_Description.pdf`](exports/RakshakRoute-108_Idea_Description.pdf)
 * **Video Captions Sidecar:** [`exports/RakshakRoute-108_Demo_Video.srt`](exports/RakshakRoute-108_Demo_Video.srt) (attached to the Drive video above)

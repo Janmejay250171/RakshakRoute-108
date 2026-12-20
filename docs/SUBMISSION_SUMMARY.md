@@ -79,6 +79,8 @@ The exact same 3-file configuration (`corridor.json`, `blackspots.csv`, `hospita
 * **Verification:** `.\.venv\Scripts\python.exe -m pytest -v` (**`9/9` passing**) • `run_demo.py --validate-audit` (**`0` errors, `2` ETA warnings**).
 * **Repository:** https://github.com/Janmejay250171/RakshakRoute-108
 * **Demo Video (1:56, 1080p, English CC track attached):** https://drive.google.com/file/d/1HeK8X3HBZ-Hwj0X0Pcd4A4vSHrltiocW/view?usp=sharing
-* **Submission Drive Folder (PoC ZIP + Video + `.srt`):** https://drive.google.com/drive/folders/1aVj-U04PzxJQl4LvvsdZIFE5Y93rXsaK
+* **PoC Repository ZIP Folder (Drive):** https://drive.google.com/drive/folders/1RMidSRKh3KIpkRlJzcOJqsrfHOaCfVe4?usp=drive_link
+* **PoC Repository ZIP (Direct File):** https://drive.google.com/file/d/1ndXOfv9Pb3JFduwv2qgRpqJqCHKVvcy2/view?usp=drive_link
+* **Submission Video/Assets Folder (Drive):** https://drive.google.com/drive/folders/1aVj-U04PzxJQl4LvvsdZIFE5Y93rXsaK
 * **Policy & Data:** Odisha H&FW / NHM `108` directive on PM-JAY/GJAY private hospitals; OpenStreetMap Nominatim & OSRM driving distances; TNIE / MoRTH notified NH-55 black spots.
 * **Clinical Literature:** Harmsen et al. (2015), *BMJ Open* / *Injury* — pre-hospital time and blunt trauma outcomes; Newgard et al., *Resuscitation Outcomes Consortium (ROC)* — absence of a uniform 60-minute cutoff in general blunt trauma.
