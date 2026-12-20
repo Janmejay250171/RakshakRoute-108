@@ -147,6 +147,21 @@ def rule_card() -> HTMLResponse:
     return HTMLResponse(content=html)
 
 
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <path d="M32 7 L51 15 V31 C51 44 42.5 53.5 32 57 C21.5 53.5 13 44 13 31 V15 Z" fill="#0284c7" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="28" y="19" width="8" height="22" rx="2" fill="#ffffff"/>
+  <rect x="21" y="26" width="22" height="8" rx="2" fill="#ffffff"/>
+  <circle cx="48" cy="48" r="7" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+</svg>"""
+
+
+@app.get("/favicon.svg", include_in_schema=False)
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> HTMLResponse:
+    return HTMLResponse(content=FAVICON_SVG, media_type="image/svg+xml")
+
+
 @app.get("/", response_class=HTMLResponse)
 def index() -> HTMLResponse:
     return HTMLResponse(content=WORKBENCH_HTML)
@@ -158,36 +173,72 @@ WORKBENCH_HTML = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RakshakRoute-108 — NH-55 2 AM Trauma Capability Workbench</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+  (function() {
+    try {
+      if (localStorage.getItem('rr108_theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+</script>
 <style>
-  :root { --bg:#0b1220; --card:#131c2e; --border:#24324b; --text:#e2e8f0; --muted:#94a3b8; --red:#ef4444; --green:#22c55e; --amber:#f59e0b; --blue:#38bdf8; }
+  :root {
+    --bg:#0b1220; --header-bg:#0f172a; --card:#131c2e; --subcard:#0f172a; --input-bg:#0f172a;
+    --btn-bg:#1e293b; --btn-hover:#334155; --border:#24324b; --text:#e2e8f0; --muted:#cbd5e1;
+    --red:#ef4444; --green:#22c55e; --amber:#f59e0b; --blue:#38bdf8;
+    --tag-red-bg:rgba(239,68,68,.20); --tag-red-fg:#fca5a5;
+    --tag-green-bg:rgba(34,197,94,.20); --tag-green-fg:#86efac;
+    --tag-amber-bg:rgba(245,158,11,.20); --tag-amber-fg:#fde047;
+    --note-bg:rgba(245,158,11,.12); --note-border:rgba(245,158,11,.45); --note-fg:#fef08a;
+    --svg-bg:#09101d; --svg-edge:#475569; --svg-constr:#94a3b8; --svg-flood:#b91c1c;
+    --svg-nearest:#ef4444; --svg-win:#22c55e; --svg-leader:#475569; --svg-node:#94a3b8;
+    --svg-hub:#38bdf8; --svg-blackspot:#f59e0b; --svg-node-stroke:#0f172a; --svg-label:#e2e8f0;
+  }
+  [data-theme="light"] {
+    --bg:#f8fafc; --header-bg:#ffffff; --card:#ffffff; --subcard:#f8fafc; --input-bg:#ffffff;
+    --btn-bg:#f1f5f9; --btn-hover:#e2e8f0; --border:#cbd5e1; --text:#0f172a; --muted:#475569;
+    --red:#dc2626; --green:#16a34a; --amber:#d97706; --blue:#0369a1;
+    --tag-red-bg:#fee2e2; --tag-red-fg:#991b1b;
+    --tag-green-bg:#dcfce7; --tag-green-fg:#166534;
+    --tag-amber-bg:#fef3c7; --tag-amber-fg:#92400e;
+    --note-bg:#fffbeb; --note-border:#fcd34d; --note-fg:#78350f;
+    --svg-bg:#f1f5f9; --svg-edge:#94a3b8; --svg-constr:#64748b; --svg-flood:#991b1b;
+    --svg-nearest:#dc2626; --svg-win:#16a34a; --svg-leader:#94a3b8; --svg-node:#64748b;
+    --svg-hub:#0284c7; --svg-blackspot:#d97706; --svg-node-stroke:#ffffff; --svg-label:#0f172a;
+  }
   * { box-sizing:border-box; }
   body { margin:0; font-family:Inter,system-ui,Arial,sans-serif; background:var(--bg); color:var(--text); }
-  header { padding:14px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#0f172a; }
+  header { padding:14px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--header-bg); }
   header h1 { margin:0; font-size:18px; }
   .sub { color:var(--muted); font-size:12px; }
-  .btns a { display:inline-block; margin-left:8px; padding:7px 11px; border-radius:6px; text-decoration:none; font-size:12px; font-weight:600; background:#1e293b; color:var(--text); border:1px solid var(--border); }
+  .btns { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .btns a, .btns button { display:inline-block; padding:7px 11px; border-radius:6px; text-decoration:none; font-size:12px; font-weight:600; font-family:inherit; background:var(--btn-bg); color:var(--text); border:1px solid var(--border); cursor:pointer; }
+  .btns a:hover, .btns button:hover { background:var(--btn-hover); }
   .btns a.primary { background:#0284c7; border-color:#0284c7; color:#fff; }
+  .btns a.primary:hover { background:#0369a1; }
   .wrap { display:grid; grid-template-columns:320px 1fr; gap:14px; padding:14px; max-width:1440px; margin:0 auto; }
   @media(max-width:960px){ .wrap{ grid-template-columns:1fr; } }
   .panel { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; }
   .panel h2 { margin:0 0 10px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.04em; color:var(--blue); }
   label { display:block; font-size:12px; color:var(--muted); margin:9px 0 4px; }
-  select, input[type=range] { width:100%; padding:7px; border-radius:6px; border:1px solid var(--border); background:#0f172a; color:var(--text); }
+  select, input[type=range] { width:100%; padding:7px; border-radius:6px; border:1px solid var(--border); background:var(--input-bg); color:var(--text); }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
-  .card { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:12px; }
+  .card { background:var(--subcard); border:1.5px solid var(--border); border-radius:8px; padding:12px; }
   .card.trap { border-color:var(--red); }
   .card.win { border-color:var(--green); }
   .card.fallback { border-color:var(--amber); }
   .tag { display:inline-block; padding:2px 7px; border-radius:4px; font-size:11px; font-weight:700; margin-bottom:6px; }
-  .tag.red { background:rgba(239,68,68,.18); color:#fca5a5; }
-  .tag.green { background:rgba(34,197,94,.18); color:#86efac; }
-  .tag.amber { background:rgba(245,158,11,.18); color:#fcd34d; }
+  .tag.red { background:var(--tag-red-bg); color:var(--tag-red-fg); }
+  .tag.green { background:var(--tag-green-bg); color:var(--tag-green-fg); }
+  .tag.amber { background:var(--tag-amber-bg); color:var(--tag-amber-fg); }
   .kpi { font-size:22px; font-weight:700; margin:4px 0; }
-  svg { width:100%; height:310px; background:#09101d; border:1px solid var(--border); border-radius:8px; margin-bottom:12px; }
+  svg { width:100%; height:310px; background:var(--svg-bg); border:1px solid var(--border); border-radius:8px; margin-bottom:12px; }
   table { width:100%; border-collapse:collapse; font-size:12px; }
   th, td { border-bottom:1px solid var(--border); padding:6px 8px; text-align:left; }
   th { color:var(--muted); font-weight:600; }
-  .note { background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.4); padding:8px 10px; border-radius:6px; font-size:12px; margin-top:8px; color:#fde68a; }
+  .note { background:var(--note-bg); border:1px solid var(--note-border); padding:8px 10px; border-radius:6px; font-size:12px; margin-top:8px; color:var(--note-fg); }
 </style>
 </head>
 <body>
@@ -197,6 +248,7 @@ WORKBENCH_HTML = """<!DOCTYPE html>
     <div class="sub" id="auditBanner">Loading corridor audit metadata...</div>
   </div>
   <div class="btns">
+    <button id="themeToggle" type="button">Light Mode</button>
     <a href="/api/export/cad.geojson">Export 108 CAD GeoJSON</a>
     <a href="/api/export/cad.csv">Export 108 CAD CSV</a>
     <a class="primary" href="/rule-card" target="_blank">1-Page EMT Rule Card</a>
@@ -299,6 +351,24 @@ async function init() {
   });
   document.getElementById('theta').addEventListener('input', e => document.getElementById('thetaVal').textContent = e.target.value);
   document.getElementById('deltaBls').addEventListener('input', e => document.getElementById('deltaVal').textContent = e.target.value);
+  const themeBtn = document.getElementById('themeToggle');
+  function syncThemeLabel() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    themeBtn.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+  }
+  syncThemeLabel();
+  themeBtn.addEventListener('click', () => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const next = isLight ? 'dark' : 'light';
+    if (next === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    try { localStorage.setItem('rr108_theme', next); } catch (e) {}
+    syncThemeLabel();
+  });
+
   await updateAll();
 }
 
@@ -326,11 +396,11 @@ function drawMap(decision) {
     const [x1,y1] = project(nodeMap[e.u].lat, nodeMap[e.u].lon);
     const [x2,y2] = project(nodeMap[e.v].lat, nodeMap[e.v].lon);
     const key = `${e.u}-${e.v}`;
-    let stroke = '#334155', width = 2.5, dash = '';
-    if (e.segment_type === 'construction_zone') { dash = '6,4'; stroke = '#64748b'; }
-    if (e.monsoon_flood_risk && document.getElementById('weather').value === 'MONSOON_CUTOFF') { stroke = '#7f1d1d'; dash = '3,3'; }
-    if (nearestEdges.has(key)) { stroke = '#ef4444'; width = 4.5; }
-    if (winEdges.has(key)) { stroke = '#22c55e'; width = 5; dash = ''; }
+    let stroke = 'var(--svg-edge)', width = 2.5, dash = '';
+    if (e.segment_type === 'construction_zone') { dash = '6,4'; stroke = 'var(--svg-constr)'; }
+    if (e.monsoon_flood_risk && document.getElementById('weather').value === 'MONSOON_CUTOFF') { stroke = 'var(--svg-flood)'; dash = '3,3'; }
+    if (nearestEdges.has(key)) { stroke = 'var(--svg-nearest)'; width = 4.5; }
+    if (winEdges.has(key)) { stroke = 'var(--svg-win)'; width = 5; dash = ''; }
     html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" stroke-dasharray="${dash}" />`;
   });
 
@@ -357,15 +427,15 @@ function drawMap(decision) {
 
   corridorData.nodes.forEach(n => {
     const [x,y] = project(n.lat, n.lon);
-    let fill = '#64748b', r = 5;
-    if (n.kind === 'hospital_hub') { fill = '#38bdf8'; r = 7; }
-    if (n.kind === 'blackspot') { fill = '#f59e0b'; r = 5.5; }
-    if (n.id === decision.crash_node) { fill = '#ef4444'; r = 9; }
-    if (n.id === decision.nightcap_choice.node_id) { fill = '#22c55e'; r = 9; }
+    let fill = 'var(--svg-node)', r = 5;
+    if (n.kind === 'hospital_hub') { fill = 'var(--svg-hub)'; r = 7; }
+    if (n.kind === 'blackspot') { fill = 'var(--svg-blackspot)'; r = 5.5; }
+    if (n.id === decision.crash_node) { fill = 'var(--svg-nearest)'; r = 9; }
+    if (n.id === decision.nightcap_choice.node_id) { fill = 'var(--svg-win)'; r = 9; }
     const [dx, dy, anchor] = labelOffsets[n.id] || [0, -11, 'middle'];
-    html += `<line x1="${x}" y1="${y}" x2="${x + dx*0.6}" y2="${y + (dy > 0 ? dy - 8 : dy + 4)}" stroke="#334155" stroke-width="1"/>`;
-    html += `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#0f172a" stroke-width="1.5"/>`;
-    html += `<text x="${x + dx}" y="${y + dy}" font-size="9.5" fill="#cbd5e1" text-anchor="${anchor}">${n.id}</text>`;
+    html += `<line x1="${x}" y1="${y}" x2="${x + dx*0.6}" y2="${y + (dy > 0 ? dy - 8 : dy + 4)}" stroke="var(--svg-leader)" stroke-width="1"/>`;
+    html += `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="var(--svg-node-stroke)" stroke-width="1.5"/>`;
+    html += `<text x="${x + dx}" y="${y + dy}" font-size="9.5" fill="var(--svg-label)" text-anchor="${anchor}">${n.id}</text>`;
   });
   svg.innerHTML = html;
 }
@@ -392,13 +462,13 @@ async function updateAll() {
   const isFallbackOrLoss = d.decision_code.includes('FALLBACK') || d.expected_minutes_saved < 0;
   const ncCardCls = isFallbackOrLoss ? 'fallback' : 'win';
   const ncTagCls = isFallbackOrLoss ? 'amber' : 'green';
-  const ncDeltaColor = isFallbackOrLoss ? '#fcd34d' : '#86efac';
+  const ncDeltaColor = isFallbackOrLoss ? 'var(--tag-amber-fg)' : 'var(--tag-green-fg)';
 
   document.getElementById('comparisonCards').innerHTML = `
     <div class="card trap">
       <span class="tag red">DEFAULT NEAREST-PIN (${n.trap_type})</span>
       <div><b>${n.name}</b></div>
-      <div class="kpi">${n.expected_definitive_min} min <small style="font-size:12px;color:#94a3b8;">Expected Def. Care</small></div>
+      <div class="kpi">${n.expected_definitive_min} min <small style="font-size:12px;color:var(--muted);">Expected Def. Care</small></div>
       <div class="sub">Drive: ${n.drive_min} min (${distLabel(n)}) | 2 AM Cap: ${n.p_capable} | P(&gt;60m): ${n.p_gt_60m}</div>
       ${banAlert ? '<div class="tag red" style="margin-top:6px;">ODISHA 108 TRANSFER-BAN TRAP (One-way drop-off!)</div>' : ''}
     </div>
