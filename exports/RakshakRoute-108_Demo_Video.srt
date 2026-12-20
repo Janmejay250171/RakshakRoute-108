@@ -1,0 +1,138 @@
+1
+00:00:00,300 --> 00:00:05,160
+On Odisha's NH-55, dropping a crash
+victim at a private PM-JAY clinic
+
+2
+00:00:05,220 --> 00:00:09,600
+traps them — 108 cannot transfer
+patients after stabilization.
+
+3
+00:00:09,740 --> 00:00:12,220
+We called all 28 NH-55 hospitals:
+
+4
+00:00:12,280 --> 00:00:14,893
+20/28 unreachable, 5 of 7 lacked
+night CT,
+
+5
+00:00:14,953 --> 00:00:19,600
+and none of the four private clinics
+that answered confirmed night blood.
+
+6
+00:00:19,740 --> 00:00:22,420
+RakshakRoute-108 runs fully offline.
+
+7
+00:00:22,480 --> 00:00:24,000
+With Wi-Fi off,
+
+8
+00:00:24,060 --> 00:00:27,540
+the workbench reloads locally
+with zero external requests.
+
+9
+00:00:27,680 --> 00:00:31,931
+First: Hemorrhagic Shock at Nalco Nagar
+in monsoon rain.
+
+10
+00:00:31,991 --> 00:00:36,550
+Default routing picks Samal Care —
+no night blood on record,
+
+11
+00:00:36,610 --> 00:00:41,054
+108 transfer barred — pushing expected
+definitive care to 240 minutes.
+
+12
+00:00:41,114 --> 00:00:44,850
+RakshakRoute-108 routes to DHH Angul,
+a government hospital
+
+13
+00:00:44,910 --> 00:00:49,020
+keeping transfer legal — saving a
+modeled 114.8 minutes.
+
+14
+00:00:49,160 --> 00:00:52,234
+Next: Severe TBI at Banarpal Chowk
+at 2 AM.
+
+15
+00:00:52,294 --> 00:00:56,242
+Default routing traps the patient
+at Surendra Hospital;
+
+16
+00:00:56,302 --> 00:01:01,490
+RakshakRoute-108 bypasses to Samal Care
+— on-call CT per our phone audit
+
+17
+00:01:01,550 --> 00:01:04,960
+plus onsite surgeon, no transfer needed
+— saving 63.2 minutes.
+
+18
+00:01:05,020 --> 00:01:08,920
+Toggle flooding, and severed links
+reroute via Hindol.
+
+19
+00:01:09,060 --> 00:01:10,810
+Deployment runs at two speeds.
+
+20
+00:01:10,870 --> 00:01:16,670
+Day 1: this printable EMT rule card —
+zero IT cost, about Rs. 30 to print.
+
+21
+00:01:16,730 --> 00:01:19,703
+Month 1: a drop-in 108 CAD GeoJSON pack
+
+22
+00:01:19,763 --> 00:01:24,040
+flagging transfer bans, roles,
+and 24/7 Casualty lines.
+
+23
+00:01:24,180 --> 00:01:27,698
+All 9 offline tests pass,
+zero audit errors.
+
+24
+00:01:27,758 --> 00:01:32,740
+Across 216 simulated scenarios
+with clinician-reviewed limits,
+
+25
+00:01:32,800 --> 00:01:37,362
+it avoids 26/216 traps — saving
+63 to 115 minutes at trap zones,
+
+26
+00:01:37,422 --> 00:01:41,118
+14.6 min dry-night mean, unaffected
+spots unchanged,
+
+27
+00:01:41,178 --> 00:01:43,200
+and zero extra fleet outage.
+
+28
+00:01:43,340 --> 00:01:47,338
+Swapping three files scales to
+any auditable corridor.
+
+29
+00:01:47,398 --> 00:01:52,282
+Next: direct Casualty rosters and
+a shadow pilot with Odisha 108.

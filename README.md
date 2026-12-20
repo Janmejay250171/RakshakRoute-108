@@ -1,86 +1,181 @@
-# RakshakRoute-108 — Rural 2 AM Trauma Capability Layer & Transfer-Trap Bypass Engine
+# RakshakRoute-108
 
-**Hackathon Theme:** Theme 3 — Emergency Care that Saves Crash Victims *(Road Safety Hackathon 2027, IIT Madras CoERS / RBG Labs & PanIIT Odisha)*  
-**Target Corridor:** **NH-55 (`Cuttack – Manguli – Dhenkanal – Meramandali – Banarpal – Angul – Talcher`, Odisha)**
+Offline-first 2:00 AM trauma capability layer and transfer-ban bypass engine for Odisha's `108` ambulance network along **NH-55 (`Cuttack - Dhenkanal - Angul - Talcher`)**.
 
----
-
-## 1. Problem & Live Odisha `108` Policy Trap
-After a severe rural highway crash, survival in time-critical neurotrauma and hemorrhagic shock often hinges on one decision: **which hospital the `108` ambulance drives to.**
-
-Odisha's Health & Family Welfare Department / NHM recently authorized `108` ambulances (operated by EMRI Green Health Services, `860+` fleet: `411 ALS` + `449 BLS`) to transport road-crash victims to the nearest government hospital **or** nearest **AB PM-JAY / GJAY** empanelled private hospital (`790` private entries integrated into `108` CAD)—**while explicitly prohibiting `108` from shifting a patient away from an empanelled private hospital after initial stabilization.**
-
-This creates two hidden 2:00 AM failure modes along rural NH-55:
-1. **The Private `108` Transfer-Ban Trap:** Paper empanelment lists include specialty clinics (including eye hospitals) and small nursing homes without verified 24×7 on-campus CT technicians, trauma surgeons, or blood storage. Dropping a severe TBI victim there at 2 AM creates a legally locked dead end where `108` cannot return for transfer.
-2. **The Government CHC Second-Ambulance Trap:** Routing severe trauma to a stabilization-only block CHC triggers referral paperwork plus a long second-ambulance wait (`T_wait_2nd_amb`) before reaching a CT/surgical hub.
+*Road Safety Hackathon 2027 - IIT Madras CoERS / RBG Labs & PanIIT Odisha Summit*  
+*Theme 3: Emergency Care that Saves Crash Victims*
 
 ---
 
-## 2. Corridor Topology & Unified Equations (1–3)
+## 1. Theme and Problem
 
-* **Corridor Graph (`data/nh55_corridor.json`):** An **OSRM-calibrated 18-node, 21-edge NH-55 highway topology** with real OpenStreetMap road driving distances across major black spots, hospital hubs, and rural monsoon detour feeders (explicitly scoped as a corridor-level highway topology rather than a full street-level municipal graph).
-* **Unified Equations (1–3)** paired with an **EMT + `108` ERCP on-scene clinical gate** (`Airway Threat`, `GCS <= 13`, `SBP < 90 mmHg`):
-  1. **Equation 1 — Direct Definitive Time:**  
-     `T_direct(c -> h*) = T_disp(a -> c) + T_drive(c -> h*, time, weather) + T_door(h*)`  
-     *(where verified `oncall_eta_min` is added directly to `T_door(h*)` instead of guessing subjective probabilities).*
-  2. **Equation 2 — Nearest-Facility Trap Time:**  
-     - **Govt CHC/SDH failure:** `T_ok(h0) + T_stab + T_wait_2nd_amb + T_drive(h0 -> h*) + T_door(h*)`  
-     - **PM-JAY Private failure:** Flagged as `PRIVATE_108_TRANSFER_BAN_TRAP` (`108` transfer barred post-stabilization).
-  3. **Equation 3 — Clinical Gate, TBI vs. Shock Ceilings & Fleet Guardrail:**  
-     - **Minor:** Nearest stabilization unit (prevents trauma-center overload).  
-     - **Airway Unstable:** Nearest **Government** stabilization unit (`NEVER` an unverified private transfer-banned clinic), unless a definitive hub is within `15 min` *(updated `2026-12-19` per clinical review)*.  
-     - **Severe TBI vs. Hemorrhagic Shock (Clinician-Reviewed in `src/config.py`, updated `2026-12-19`):**  
-       `BLS_TBI = 30 min`, `BLS_SHOCK = 10 min` *(tightened from 15m)*, `ALS_TBI = 60 min`, `ALS_SHOCK = 30 min`, `Airway direct-hub override = 15 min` *(raised from 12m)* per anonymous clinical review (**PhD Scholar, AIIMS Rishikesh**). Optimizes $P(T_{\text{definitive}} > T^*)$ across $T^* \in \{45, 60, 90\}$ min and alerts whenever local block turnaround exceeds `120 min`.  
-       See [`docs/CLINICAL_VALIDATION_LOG.md`](docs/CLINICAL_VALIDATION_LOG.md) and [`docs/PROGRESS_LOG.md`](docs/PROGRESS_LOG.md).
+* **Theme:** Emergency Care that Saves Crash Victims (Theme 3).
+* **Problem:** Odisha's Health & Family Welfare Department / NHM authorizes `108` ambulances (operated by EMRI Green Health Services, `860+` fleet: `411 ALS` + `449 BLS`) to take crash victims to the nearest government hospital **or** nearest **AB PM-JAY / GJAY** empanelled private hospital (`790` private entries integrated into `108` CAD) -- **while barring `108` from transferring a patient out of an empanelled private hospital after stabilization.**
+
+This creates two concrete 2:00 AM failure modes on rural NH-55:
+
+1. **Private `108` Transfer-Ban Trap:** Paper empanelment lists include non-trauma clinics (including `2` eye-only clinics on NH-55) and small nursing homes without verified 24x7 CT technicians, surgeons, or blood storage. Dropping a severe TBI or shock patient there locks `108` out of onward transfer.
+2. **Government CHC Second-Ambulance Trap:** Routing severe trauma to a stabilization-only block CHC triggers referral paperwork plus a second-ambulance wait (`T_wait_2nd_amb`) before reaching definitive CT/surgical care.
+
+**Core Finding from Field Work (`2026-12-19`):** We attempted phone audits of all `28` NH-55 hospitals (`13` govt, `15` PM-JAY private). **`20/28` (`71.4%`) did not answer, were unreachable, switched off, or had invalid/missing public numbers.** Stale hospital contact rosters are themselves a live pre-hospital failure mode.
 
 ---
 
-## 3. Setup & Reproducible Run (`100% Offline-Capable`)
+## 2. Solution Overview
+
+RakshakRoute-108 is a deterministic, rule-based routing layer (no black-box ML, zero external runtime APIs or CDNs) that audits **actual 2:00 AM trauma readiness** against Odisha's transfer-ban rule, ambulance tier (`BLS`/`ALS`), and monsoon road cutoffs.
+
+Who uses each output:
+
+| User | What They Use | Purpose |
+|---|---|---|
+| `108` Call-Taker | Dispatch triage step (`a -> c`) | Picks `ALS` vs `BLS` from bystander cues (unconscious / trapped / major bleed) |
+| On-Scene EMT | Laminated A4 `/rule-card` (~Rs. 30 print/laminate, zero IT cost) | Offline bypass lookup per NH-55 black spot when network drops |
+| `108` ERCP Doctor | Vitals override & workbench UI | Confirms GCS / SBP / airway status and keeps final dispatch call |
+| EMRI / District H&FW | `nh55_108_cad_pack.geojson` / `.csv` | Drop-in CAD fields (`transfer_ban_locked_108`, `cad_role`, `night_direct_number`) |
+
+---
+
+## 3. How It Works
+
+```text
+data/nh55_corridor.json         (18 nodes, 21 OSRM edges)
+data/nh55_blackspots.csv        (9 notified NH-55 black spots)
+data/hospitals_nh55_audit.csv   (28 audited facilities, objective fields)
+            |
+            v
+src/hospital_audit.py  ---> deterministic capability + [0.0, 1.0] bounds
+src/corridor_graph.py  ---> Dry / Rain (0.65x) / Monsoon Flood Cutoff routing
+src/optimizer.py       ---> clinical gates + transfer-ban check + fleet guard
+            |
+            +--> src/app.py        (offline FastAPI workbench, Light/Dark UI)
+            +--> src/cad_export.py (GeoJSON / CSV CAD pack + A4 /rule-card)
+```
+
+### Decision Rules (Equations 1-3)
+
+1. **Direct Definitive Time:** `T_direct = T_disp(a->c) + T_drive(c->h*, time, weather) + T_door(h*)`. Verified `oncall_eta_min` is added directly into `T_door(h*)` rather than hidden in subjective probabilities.
+2. **Trap Penalty vs. Transfer Ban:** Govt CHC failure adds stabilization + second-ambulance wait (`T_stab + T_wait_2nd_amb + T_drive(h0->h*) + T_door(h*)`). Unverified PM-JAY private failure is flagged `PRIVATE_108_TRANSFER_BAN_TRAP`.
+3. **Clinical Gates & Guardrails (`src/config.py`, updated `2026-12-19` after clinician review):**
+   * **Minor:** Nearest stabilization unit (protects tertiary hubs).
+   * **Airway Compromised / Arrest:** Nearest **Government** stabilization unit unless a definitive hub is within `<= 15 min` *(raised from `12 min` per review; `12-15 min` band)*.
+   * **Severe TBI (`GCS <= 13`):** `BLS <= 30 min`, `ALS <= 60 min`.
+   * **Hemorrhagic Shock (`SBP < 90`):** `BLS <= 10 min` *(tightened from `15 min` per review)*, `ALS <= 30 min`.
+   * **Bounds & Fleet Guard:** Unanswered facilities stay bounded in `[pessimistic=0.0, optimistic=1.0]`. Any round-trip exceeding `120 min` raises a fleet-outage warning. Eye-only clinics (`2` on NH-55) are excluded before routing.
+
+---
+
+## 4. Setup and Run (100% Offline After Install)
+
+Requires **Python 3.10+**.
+
+**Windows (PowerShell):**
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# Run automated tests (includes offline HTML & deterministic audit checks)
-.\.venv\Scripts\pytest.exe -v
+# 1. Automated tests (9/9)
+.\.venv\Scripts\python.exe -m pytest -v
 
-# Run stratified CLI report + interactive RakshakRoute-108 Workbench (http://127.0.0.1:8000)
+# 2. Deterministic CSV schema & audit integrity check
+.\.venv\Scripts\python.exe run_demo.py --validate-audit
+
+# 3. Launch CLI report + offline FastAPI workbench at http://127.0.0.1:8000
 .\.venv\Scripts\python.exe run_demo.py
 ```
 
-Outputs generated directly from the workbench (zero external CDN/fonts/tiles required):
-* **`/api/export/cad.geojson`** & **`/api/export/cad.csv`** — `108` CAD-importable hospital capability pack
-* **`/rule-card`** — 1-page A4 printable/laminated EMT & ERCP field rule card
+**Linux / macOS:**
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pytest -v
+.venv/bin/python run_demo.py --validate-audit
+.venv/bin/python run_demo.py
+```
+
+Local workbench endpoints (zero external fonts, CDNs, or map tiles):
+* `/` - Interactive NH-55 Dispatch Workbench (Light / Dark theme persisted in `localStorage`)
+* `/rule-card` - Printable A4 laminated EMT & ERCP rule card
+* `/api/export/cad.geojson` and `/api/export/cad.csv` - Drop-in `108` CAD capability pack
+* `/api/decide`, `/api/evaluate`, `/api/corridor`, `/api/health` - JSON API
 
 ---
 
-## 4. Honest Failure Reporting & Deterministic Phone Audit Rules
+## 5. Data, Repository Layout & Cost
 
-* **Zero Subjective Probability Entry (`data/hospitals_nh55_audit.csv`):** Readiness is derived deterministically in `src/hospital_audit.py` from objective columns (`ct_24x7_mode`, `surgeon_night_mode`, `blood_storage_night`, and `oncall_eta_min`). All `no_answer`, `refused`, or `pending_audit` facilities map strictly to `[pessimistic = 0.0, optimistic = 1.0]` sensitivity bounds.
-* **Admin-Line Protection (`phone_line_type`):** Daytime audit calls request the direct 24×7 Casualty line (`night_direct_number`). Facilities reachable only via `admin_office_only` lines that go unanswered at 2 AM are flagged as `audit_line_limitation` rather than falsely recorded as "ER closed." See [`data/phone_audit_script.md`](data/phone_audit_script.md).
-* **`2026-12-19` First-Pass Phone Audit (`28/28` Attempted):** `7/28` (`25.0%`) answered full (`2` with overnight CT: Ashwini onsite, Samal Care on-call; `5` explicitly NO CT; `0/4` answered PM-JAY private clinics confirmed overnight blood storage), `1/28` (`PMPMCH`) partial/unsure on admin line, and **`20/28` (`71.4%`) unreachable / no answer / switched off / invalid / outdated public phone numbers** — proving that outdated hospital contact directories are themselves a live `108` failure mode. Full dated log in [`docs/PROGRESS_LOG.md`](docs/PROGRESS_LOG.md).
-* **Night / Rain / Rural Failure Modes:**
-  1. **Monsoon Waterlogging Cutoffs:** NH-55 stretches (`Haldiabahal`, `Kharakprasad`, `Meramandali`) suffer heavy inundation; `MONSOON_CUTOFF` mode removes flooded links, forcing feeder detours (`Dhenkanal–Hindol–Banarpal`) and triggering safe `DRIVE_LIMIT_FALLBACK_GOVT_STAB` fallbacks when `BLS` ceilings (`30m` TBI / `10m` Shock) are exceeded.
-  2. **NH-55 Construction-Zone Speeds:** Unfinished four-laning segments (`Manguli–Khuntuni`, `Odapada–Banarpal`) apply degraded construction speeds (`30 km/h` day, `23 km/h` night), flagged as parametric until calibrated with corridor drive timings.
-  3. **Literature Mortality Uncertainty:** Following Harmsen et al. (2015) and Newgard et al. (ROC), rigid 60-minute cutoffs are not claimed for general blunt trauma; mortality sensitivity ranges are restricted to acute TBI and hemorrhagic shock.
+| File | Contents | Role |
+|---|---|---|
+| `data/nh55_corridor.json` | `18` nodes, `21` OSRM driving edges (`Cuttack-Talcher`) | Highway topology & flood links |
+| `data/nh55_blackspots.csv` | `9` notified NH-55 black spots (MoRTH / TNIE) | Crash origin scenarios |
+| `data/hospitals_nh55_audit.csv` | `28` real hospitals (`13` govt, `15` PM-JAY private), `2026-12-19` audit | Primary evidence & readiness input |
+| `data/phone_audit_script.md` | Odia / Hindi / English student-research call script | Reproducible field protocol |
+| `src/` | `config.py`, `corridor_graph.py`, `hospital_audit.py`, `optimizer.py`, `counterfactual.py`, `cad_export.py`, `app.py` | Core engine & offline UI |
+| `tests/test_nightcap.py` | `9` unit/integration tests (routing, gates, validator, offline HTML) | Verification layer |
+| `exports/` | Pre-generated CAD GeoJSON/CSV, rule card, Pareto CSV, `loss_cases.csv`, charts, pitch deck, idea PDF, demo video `.srt` | Ready-to-inspect outputs |
+
+**Deployment Cost Estimate:**
+* **Day 1 (Rule Card):** Zero IT cost; ~Rs. 30 print/laminate cost per laminated A4 card (~Rs. 1,000-2,000 per corridor).
+* **Month 1 (`108` CAD Pack):** Standard GeoJSON/CSV import into existing EMRI Green Health Services CAD; quarterly `11 PM-2 AM` Casualty-line refresh by district H&FW / `108`.
+* **Pan-India Scale:** Swap only `3` files (`corridor.json`, `blackspots.csv`, `hospitals_audit.csv`) with zero code rewrites.
 
 ---
 
-## 5. `2026-12-19` Headline Snapshot & References
+## 6. Results, Tests & Honest Failure Modes
 
-| Metric (After `2026-12-19` Audit + Clinical Review) | Result |
-|---|---|
-| **First-Pass Phone Audit (`28/28` attempted)** | `7` answered (`25.0%`) • `1` partial (`PMPMCH`) • **`20` unreachable / invalid # (`71.4%`)** |
-| **Overnight CT & Blood (Among `7` Answered)** | `2/7` CT (`Ashwini` onsite, `Samal Care` on-call) • `5/7` NO CT • **`0/4` PM-JAY private blood confirmed** |
-| **Clinical Reviews (`2026-12-19`, `n = 2`)** | **PhD Scholar, AIIMS Rishikesh** *(anon.)* + **Dr. Mayur Kamani** *(Orthopaedic Onco Surgeon)*: `BLS Shock: 15m → 10m` • `Airway band: 12–15m` • `2/2`: TBI depends on vitals • Phase-2: anesthetist, ICU ventilator, ortho/neuro & equipped ALS ambulances |
-| **Tier-3 Affected Mean Saved (`N = 34` each)** | Dry **`+14.59m`** • Rain **`+8.54m`** • Flood Cutoff **`+10.41m`** (`+114.8m` Nalco Shock rain win) |
-| **Fleet Depletion (`>120m` turnaround)** | **`+0.0%` extra depletion** (`53.7% → 53.7%` across all `δ-BLS` levels) |
-| **Automated Checks** | `pytest`: **`9/9` passing** • `--validate-audit`: **`0` errors** (`2` blank-ETA warnings) |
+### Verification (`2026-12-19` Snapshot)
+* `pytest -v`: **`9 passed`** (zero failures; covers flood detour, TBI/Shock ceilings, deterministic readiness, `admin_office_only` protection, CSV validator, CAD exports, offline HTML zero-CDN check).
+* `run_demo.py --validate-audit`: **`0` schema/enum/numeric/timestamp errors**, **`2` warnings** (`H_ASHWINI_CUTTACK` and `H_SAMAL_CARE_ANGUL` have blank `oncall_eta_min` pending confirmation).
 
-**Key Docs:** [`docs/SUBMISSION_SUMMARY.md`](docs/SUBMISSION_SUMMARY.md) • [`docs/PROGRESS_LOG.md`](docs/PROGRESS_LOG.md) • [`docs/CLINICAL_VALIDATION_LOG.md`](docs/CLINICAL_VALIDATION_LOG.md) • [`docs/RakshakRoute_108_Work_Showcase_Interactive.pdf`](docs/RakshakRoute_108_Work_Showcase_Interactive.pdf)
+### Measured Impact (`216` NH-55 Scenarios, `N = 34` Affected Tier-3 Each)
 
-**Sources & Citations:**
-* **Policy Context:** Odisha Health & Family Welfare Dept. / NHM `108` ambulance empanelment directive (AB PM-JAY / GJAY private hospitals; `860+` fleet: `411 ALS` + `449 BLS`).
-* **Geography & Black Spots:** OpenStreetMap Nominatim, OSRM public routing engine (cached in `data/nh55_corridor.json`), and TNIE / MoRTH notified NH-55 black spots (`data/nh55_blackspots.csv`).
-* **Clinical Literature:** Harmsen et al. (2015) and Newgard et al. (Resuscitation Outcomes Consortium, ROC) on pre-hospital time and trauma mortality sensitivity.
-* **License:** [MIT License](LICENSE)
+| Condition | Default Nearest-Pin | RakshakRoute-108 | Mean Saved | Notes |
+|---|---:|---:|---:|---|
+| **Dry Night (2 AM)** | `274.0 min` | `259.4 min` | **`+14.59 min`** | Median `0.0m` (unaffected spots unchanged); `dP(>60m) = 0.055` |
+| **Monsoon Rain (0.65x)** | `350.4 min` | `341.9 min` | **`+8.54 min`** | `Nalco Shock`: `240.1m -> 125.3m` (**`+114.8m` saved**) |
+| **Flood Cutoff** | `461.3 min` | `450.9 min` | **`+10.41 min`** | `Hindol` detour `+82.8m` mean (`Haldiabahal/Kharakprasad/Meramandali`) |
+| **Banarpal TBI (Dry)** | `165.0 min` | `101.8 min` | **`+63.2 min`** | Skips `Surendra` (ban trap) -> `Samal Care` (CT on-call + surgeon onsite) |
+| **Transfer-Ban Traps** | -- | -- | **`26 / 216` avoided** | **`+0.0%` extra `>120m` fleet outage** (`53.7%` flat across all caps) |
+
+### Where It Fails / Open Limitations (Logged Honestly)
+1. **Unverified Night Directory:** `20/28` hospitals could not be reached on public numbers (`1` partial: `PMPMCH`). Baseline falls back to Layer-1 structural priors; Sensitivity mode brackets every unanswered row in `[0.0, 1.0]`.
+2. **Conservative Transfer-Ban Refusals:** When an unverified private facility retains a partial pre-audit prior, refusing it can produce negative `E[T]` deltas (all exported transparently in [`exports/loss_cases.csv`](exports/loss_cases.csv)).
+3. **Parametric Defaults:** Construction speeds (`30` day / `23` night km/h), stabilization (`18m`), second-ambulance wait (`52m`), and transfer-ban penalty (`85m`) need calibration from EMRI trip logs.
+4. **Node-Anchored GeoJSON Pins:** Coordinates use corridor-node anchors with deterministic offsets (`<= 0.004 deg`) to prevent marker stacking; replace with rooftop GPS before street-level CAD dispatch.
+5. **Mortality Band Scope:** Following Harmsen et al. (2015) and Newgard et al. (ROC), no uniform 60-minute cutoff is claimed for general blunt trauma; the illustrative `~2.2%-5.8%` odds band applies only to acute TBI / hemorrhagic shock (uncalibrated).
+
+Detailed logs: [`docs/CLINICAL_VALIDATION_LOG.md`](docs/CLINICAL_VALIDATION_LOG.md) | [`docs/PROGRESS_LOG.md`](docs/PROGRESS_LOG.md) | [`docs/SUBMISSION_SUMMARY.md`](docs/SUBMISSION_SUMMARY.md)
+
+---
+
+## 7. Demo, Pitch & Submission Links
+
+* **Demo Video (1:56, 1080p, working product, English CC track attached):** https://drive.google.com/file/d/1HeK8X3HBZ-Hwj0X0Pcd4A4vSHrltiocW/view?usp=sharing
+* **PoC Repository ZIP (Google Drive):** https://drive.google.com/file/d/1ndXOfv9Pb3JFduwv2qgRpqJqCHKVvcy2/view?usp=drive_link
+* **GitHub Repository:** https://github.com/Janmejay250171/RakshakRoute-108
+* **Submission Google Drive Folder (PoC ZIP + Video + `.srt`):** https://drive.google.com/drive/folders/1aVj-U04PzxJQl4LvvsdZIFE5Y93rXsaK
+* **Pitch Deck (10 slides, < 1 MB PDF):** [`exports/RakshakRoute-108_Pitch_Deck.pdf`](exports/RakshakRoute-108_Pitch_Deck.pdf)
+* **Idea Description (Card 01 PDF):** [`exports/RakshakRoute-108_Idea_Description.pdf`](exports/RakshakRoute-108_Idea_Description.pdf)
+* **Video Captions Sidecar:** [`exports/RakshakRoute-108_Demo_Video.srt`](exports/RakshakRoute-108_Demo_Video.srt) (attached to the Drive video above)
+
+*(Note: Verify Google Drive view permissions in an incognito window before evaluation.)*
+
+---
+
+## 8. Team & Credits
+
+**Army Institute of Technology (AIT), Pune**
+
+| Member | Role | Ownership |
+|---|---|---|
+| **Janmejay Pratap Singh** | Architecture & Engine | NH-55 corridor graph, deterministic routing & transfer-ban logic, offline FastAPI workbench, CAD GeoJSON/CSV exports & pytest suite |
+| **Dev Chahar** | Data & Validation | 216-scenario counterfactual & fleet-depletion analysis, CSV schema guard, clinical feedback synthesis, charts & technical documentation |
+| **Abhishek Shaw** | Field Audit & Outreach | 28-hospital NH-55 phone audit coordination, Odia/Hindi/EN call scripts, clinical reviewer outreach, EMT rule card & demo workflow |
+
+**Clinical Reviews (`2026-12-19`, `n = 2`):**
+* **PhD Scholar, AIIMS Rishikesh** *(anonymous by request)*
+* **Dr. Mayur Kamani**, Orthopaedic Onco Surgeon *(credited with consent)*
+
+**Data & Literature Credits:** Odisha H&FW / NHM `108` directive; OpenStreetMap Nominatim & OSRM; MoRTH / TNIE NH-55 black-spot notices; Harmsen et al. (2015) & Newgard et al. (ROC).  
+**License:** [MIT License](LICENSE)

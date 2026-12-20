@@ -47,7 +47,7 @@ Implemented & logged in `docs/CLINICAL_VALIDATION_LOG.md`:
 * **OSRM-Calibrated Corridor Graph:** 18 nodes, 21 directed road links across Cuttack–Dhenkanal–Angul–Talcher with construction-zone speeds (`30 km/h` day / `23 km/h` night) and monsoon flood-cutoff detours (`Haldiabahal`, `Kharakprasad`, `Meramandali` → `Dhenkanal–Hindol–Banarpal`).
 * **Unified Equations 1–3:** Deterministic readiness scoring from objective columns (`ct_24x7_mode`, `surgeon_night_mode`, `blood_storage_night`, `oncall_eta_min`), strict `[0.0, 1.0]` sensitivity bounds for unanswered lines, CAD hygiene pre-filter (auto-excludes `2` eye clinics), `ALS`/`BLS` TBI-vs-Shock gates, and `>120 min` fleet-depletion guardrails.
 * **Two Deployment Paths:**
-  1. **Immediate ₹0 Path:** Single-page laminated A4 EMT & ERCP field rule card (`/rule-card`) with plain-English labels.
+  1. **Immediate ~Rs. 30 Print/Laminate Path (zero IT cost):** Single-page laminated A4 EMT & ERCP field rule card (`/rule-card`) with plain-English labels.
   2. **108 CAD Integration Path:** `GeoJSON` & `CSV` hospital capability packs (`exports/nh55_108_cad_pack.*`) + zero-CDN FastAPI dispatch workbench.
 
 ---
@@ -74,7 +74,11 @@ The exact same 3-file configuration (`corridor.json`, `blackspots.csv`, `hospita
 
 ---
 
-## 7. Key References & Verification
-* **Verification:** `.\.venv\Scripts\pytest.exe -v` (**`9/9` passing**) • `run_demo.py --validate-audit` (**`0` errors, `2` ETA warnings**).
+## 7. Team, Deliverables & Verification
+* **Team (Army Institute of Technology, Pune):** Janmejay Pratap Singh, Dev Chahar, Abhishek Shaw (equal collaborative share across routing engine/offline UI, NH-55 phone audit/data QA, and clinical outreach/deck/docs).
+* **Verification:** `.\.venv\Scripts\python.exe -m pytest -v` (**`9/9` passing**) • `run_demo.py --validate-audit` (**`0` errors, `2` ETA warnings**).
+* **Repository:** https://github.com/Janmejay250171/RakshakRoute-108
+* **Demo Video (1:56, 1080p, English CC track attached):** https://drive.google.com/file/d/1HeK8X3HBZ-Hwj0X0Pcd4A4vSHrltiocW/view?usp=sharing
+* **Submission Drive Folder (PoC ZIP + Video + `.srt`):** https://drive.google.com/drive/folders/1aVj-U04PzxJQl4LvvsdZIFE5Y93rXsaK
 * **Policy & Data:** Odisha H&FW / NHM `108` directive on PM-JAY/GJAY private hospitals; OpenStreetMap Nominatim & OSRM driving distances; TNIE / MoRTH notified NH-55 black spots.
 * **Clinical Literature:** Harmsen et al. (2015), *BMJ Open* / *Injury* — pre-hospital time and blunt trauma outcomes; Newgard et al., *Resuscitation Outcomes Consortium (ROC)* — absence of a uniform 60-minute cutoff in general blunt trauma.
