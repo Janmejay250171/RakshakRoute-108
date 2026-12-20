@@ -14,3 +14,12 @@ build/
 Thumbs.db
 *.tmp
 *.log
+
+# Large local media captures & staged submission archives (shared via Google Drive)
+captures/
+exports/voiceover_master.wav
+exports/voiceover_sync.json
+exports/qa_capture_log.json
+exports/*_Demo_Video*.mp4
+exports/*.zip
+scripts/capture_beat3.py

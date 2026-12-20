@@ -264,7 +264,7 @@ def build_status_brief_html() -> str:
       <ul class="tight">
         <li>Verified <b>2 AM Hospital Trauma Capability Map</b> exposing paper-vs-reality gaps.</li>
         <li><b>100% Offline Dispatch Workbench</b> + 108 CAD-ready <code>GeoJSON / CSV</code> capability pack.</li>
-        <li><b>₹0 Printable Laminated EMT Rule Card</b> usable immediately with zero CAD rewrite.</li>
+        <li><b>~Rs. 30 Printable Laminated EMT Rule Card</b> (zero IT cost) usable immediately with zero CAD rewrite.</li>
       </ul>
     </div>
   </div>

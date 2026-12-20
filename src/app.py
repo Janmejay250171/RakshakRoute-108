@@ -125,7 +125,7 @@ def api_export_geojson() -> JSONResponse:
     payload = export_108_cad_geojson(hospitals, graph, DEFAULT_POLICY)
     return JSONResponse(
         content=payload,
-        headers={"Content-Disposition": "attachment; filename=nh55_nightcap_cad.geojson"},
+        headers={"Content-Disposition": "attachment; filename=nh55_108_cad_pack.geojson"},
     )
 
 
@@ -136,7 +136,7 @@ def api_export_csv() -> PlainTextResponse:
     return PlainTextResponse(
         content=csv_text,
         media_type="text/csv",
-        headers={"Content-Disposition": "attachment; filename=nh55_nightcap_cad.csv"},
+        headers={"Content-Disposition": "attachment; filename=nh55_108_cad_pack.csv"},
     )
 
 
